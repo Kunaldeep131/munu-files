@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For You 🌸🍫</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Poppins",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #ffe9f7 0, #fef9ff 45%, #f4f7ff 100%);
+      color: #272435;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+      margin: 24px;
+      padding: 24px 20px 28px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 24px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 45px rgba(60, 43, 92, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 720px) {
+      .container {
+        padding: 32px 36px 40px;
+      }
+    }
+
+    /* Floating background lilies & chocolates */
+    .float {
+      position: absolute;
+      opacity: 0.2;
+      pointer-events: none;
+      filter: blur(0.3px);
+      animation: float 12s ease-in-out infinite;
+      font-size: 40px;
+    }
+
+    .float:nth-child(1) { top: 8%; left: 5%; animation-duration: 16s; }
+    .float:nth-child(2) { top: 15%; right: 8%; animation-duration: 19s; }
+    .float:nth-child(3) { bottom: 6%; left: 10%; animation-duration: 14s; }
+    .float:nth-child(4) { bottom: 12%; right: 4%; animation-duration: 20s; }
+    .float:nth-child(5) { top: 50%; left: -4%; animation-duration: 17s; }
+    .float:nth-child(6) { top: 60%; right: -2%; animation-duration: 15s; }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px) translateX(0px) scale(1);
+      }
+      50% {
+        transform: translateY(-14px) translateX(6px) scale(1.05);
+      }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .title-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 192, 203, 0.16);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #b6638b;
+      margin-bottom: 14px;
+    }
+
+    .title-pill span {
+      font-size: 14px;
+    }
+
+    h1 {
+      font-size: 28px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    @media (min-width: 720px) {
+      h1 {
+        font-size: 34px;
+      }
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #6b6179;
+    }
+
+    .heart-pulse {
+      display: inline-block;
+      animation: pulse 1.4s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.12); }
+      60% { transform: scale(0.97); }
+      100% { transform: scale(1); }
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+      margin-top: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      }
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 16px 16px 18px;
+      box-shadow: 0 10px 30px rgba(40, 35, 70, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(255, 192, 203, 0.18), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s ease-out;
+      pointer-events: none;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .card-emoji {
+      font-size: 22px;
+      padding: 6px;
+      border-radius: 14px;
+      background: #fff5fb;
+    }
+
+    .card-title {
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .card-tagline {
+      font-size: 12px;
+      color: #8a8197;
+      margin-bottom: 8px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f6f0ff;
+      color: #7b5daa;
+      border: 1px solid #e3d7ff;
+      white-space: nowrap;
+    }
+
+    .lily-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .lily {
+      flex: 1 1 80px;
+      min-width: 72px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: #fff8fd;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .lily span {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .choc-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .choc {
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: #fff9f2;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .choc-main {
+      font-weight: 600;
+    }
+
+    .choc-sub {
+      color: #8c7963;
+      font-size: 11px;
+    }
+
+    .note {
+      font-size: 13px;
+      color: #5b526a;
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+
+    .note span {
+      font-weight: 600;
+      color: #b35978;
+    }
+
+    .love-note {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 192, 203, 0.18),
+        rgba(204, 178, 255, 0.18)
+      );
+      font-size: 12px;
+      color: #4a3c5e;
+      position: relative;
+    }
+
+    .love-note::before {
+      content: "✉️";
+      position: absolute;
+      right: 10px;
+      top: 6px;
+      opacity: 0.65;
+      transform: rotate(-6deg);
+    }
+
+    .love-note strong {
+      font-weight: 600;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 11px;
+      color: #9586a7;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer span {
+      font-size: 14px;
+      margin: 0 2px;
+    }
+
+    /* Little “click to glow” interaction */
+    .tap-glow {
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tap-glow.glow {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 18px rgba(255, 145, 183, 0.7);
+    }
+
+    /* subtle fade-in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeInUp 0.7s ease forwards;
+    }
+
+    .fade-delay-1 { animation-delay: 0.1s; }
+    .fade-delay-2 { animation-delay: 0.22s; }
+    .fade-delay-3 { animation-delay: 0.34s; }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Floating background emojis -->
+    <div class="float">🤍</div>
+    <div class="float">🌸</div>
+    <div class="float">🍫</div>
+    <div class="float">💌</div>
+    <div class="float">🌷</div>
+    <div class="float">💕</div>
+
+    <header class="header fade-in fade-delay-1">
+      <div class="title-pill">
+        <span>✨</span> just a tiny universe made for you
+      </div>
+      <h1>
+        For the girl who loves lilies & chocolate
+        <span class="heart-pulse">💗</span>
+      </h1>
+      <p class="subtitle">
+        a little corner of the internet that smells like lilies and tastes like KitKat & Ferrero Rocher.
+      </p>
+    </header>
+
+    <main class="grid">
+      <!-- Lilies card -->
+      <section class="card fade-in fade-delay-2">
+        <div class="card-header">
+          <div class="card-emoji tap-glow" id="lilyBtn">🌸</div>
+          <div>
+            <div class="card-title">Lilies for you</div>
+            <div class="card-tagline">soft, quiet, but impossible to ignore</div>
+          </div>
+        </div>
+
+        <p class="note">
+          If flowers had personalities, <span>lilies</span> would be you — a little dramatic when they bloom, but still calm, elegant, and beautiful without trying.
+        </p>
+
+        <div class="lily-row">
+          <div class="lily">
+            <span>🤍</span>
+            white lilies<br />
+            for the peace you pretend to have.
+          </div>
+          <div class="lily">
+            <span>💗</span>
+            pink lilies<br />
+            for the softness you hide.
+          </div>
+          <div class="lily">
+            <span>🌙</span>
+            night lilies<br />
+            for the version of you that overthinks at 2am.
+          </div>
+        </div>
+
+        <div class="love-note">
+          <strong>Note:</strong> Whenever life feels loud, imagine a vase of lilies quietly existing on your desk, and me, somewhere, wishing I could put them there for real.
+        </div>
+      </section>
+
+      <!-- Chocolates card -->
+      <section class="card fade-in fade-delay-3">
+        <div class="card-header">
+          <div class="card-emoji tap-glow" id="chocBtn">🍫</div>
+          <div>
+            <div class="card-title">Chocolate playlist</div>
+            <div class="card-tagline">because one flavour is never enough for you</div>
+          </div>
+        </div>
+
+        <p class="note">
+          If days were chocolates, I’d stack your week like this:
+        </p>
+
+        <div class="choc-list">
+          <div class="choc">
+            <div class="choc-main">KitKat</div>
+            <div class="choc-sub">for the breaks you never take but always need.</div>
+          </div>
+          <div class="choc">
+            <div class="choc-main">Ferrero Rocher</div>
+            <div class="choc-sub">for the golden, soft-center days you deserve.</div>
+          </div>
+          <div class="choc">
+            <div class="choc-main">Hershey's Kisses</div>
+            <div class="choc-sub">for all the tiny “it’ll be okay” moments.</div>
+          </div>
+        </div>
+
+        <div class="love-note">
+          <strong>If I could,</strong> I’d leave a KitKat in your bag on your tired days,
+          a Ferrero for your victories and a kiss-shaped chocolate for every time
+          you forget how loved you are.
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer fade-in fade-delay-3">
+      made with a ridiculous amount of
+      <span>💗</span>
+      and digital lilies & chocolates, just for you.
+    </footer>
+  </div>
+
+  <script>
+    // Small interactive glow on click
+    const lilyBtn = document.getElementById("lilyBtn");
+    const chocBtn = document.getElementById("chocBtn");
+
+    function addGlow(el) {
+      el.classList.add("glow");
+      setTimeout(() => el.classList.remove("glow"), 450);
+    }
+
+    lilyBtn.addEventListener("click", () => addGlow(lilyBtn));
+    chocBtn.addEventListener("click", () => addGlow(chocBtn));
+  </script>
+</body>
+</html>
